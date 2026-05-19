@@ -1,0 +1,1834 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Examen Interciclo - Grupo #7 I+D</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        .logo-esquina {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            width: 110px;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #f56a6a;
+            font-weight: bold;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        .resumen {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        /* LISTA */
+        .lista {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .lista li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .lista li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #f56a6a;
+            font-weight: bold;
+        }
+
+        /* PASOS */
+        .paso {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .paso img {
+            width: 80%;
+            max-width: 300px;
+            margin: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .paso div {
+            max-width: 500px;
+        }
+
+        .reverse img { order: 2; }
+        .reverse div { order: 1; }
+
+        /* SUBIMÁGENES */
+        .subimagenes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .subimagenes img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .subtexto {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* DESCARGABLES */
+        .descargas {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        .btn-descarga {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #f56a6a;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-descarga:hover {
+            background: #d94c4c;
+        }
+
+        /* SWITCH IDIOMA */
+        .lang-switch {
+            position: absolute;
+            top: 130px;
+            right: 45px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .lang-switch span {
+            cursor: pointer;
+            margin: 0 5px;
+            opacity: 0.6;
+        }
+
+        .lang-switch span.active {
+            opacity: 1;
+            color: #f56a6a;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .paso {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .reverse img,
+            .reverse div { order: unset; }
+
+            .subimagenes { grid-template-columns: 1fr; }
+
+            .logo-esquina { width: 90px; right: 20px; }
+        }
+        .cards{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.card{
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    transition: 0.3s ease;
+    height: 100%;
+}
+
+.card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.card img{
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+}
+
+.card h3{
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.card p{
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* Tablet */
+@media (max-width: 980px){
+    .cards{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Celular */
+@media (max-width: 600px){
+    .cards{
+        grid-template-columns: 1fr;
+    }
+}
+.paso{
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2rem;
+    align-items: center;
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+}
+
+.paso img{
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    max-height: 300px;
+}
+
+.paso h3{
+    margin-bottom: 1rem;
+}
+
+.paso .lista{
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.subtexto{
+    text-align: center;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px){
+    .paso{
+        grid-template-columns: 1fr;
+    }
+}
+.doble-imagen{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.doble-imagen img{
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    max-height: 220px;
+}
+.video-proceso{
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+.video-proceso{
+    width: 100%;
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+.doble-recurso{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.recurso-item{
+    text-align: center;
+}
+
+.recurso-item img,
+.recurso-item video{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.caption{
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.video-proceso{
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px){
+    .doble-recurso{
+        grid-template-columns: 1fr;
+    }
+}
+.video-ancho{
+    width: 100%;
+    max-width: 100%;
+    height: 360px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #000;
+}
+/* VIDEOS SIN OPCIÓN DE SONIDO */
+.video-mute::-webkit-media-controls-volume-slider,
+.video-mute::-webkit-media-controls-mute-button{
+    display: none;
+}
+
+    </style>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <!-- MAIN -->
+    <div id="main">
+        <div class="inner">
+
+            <!-- HEADER -->
+            <header id="header">
+                <a href="portada.html" class="logo">
+                    <strong data-es="Grupo 7 I+D" data-en="Group 7 I+D">Grupo 7 I+D</strong>
+                </a>
+                <img src="imagenes/0.Logo.Industrial.jpeg" class="logo-esquina">
+
+                <!-- SWITCH -->
+                <div class="lang-switch">
+                    <span id="btn-es">ES</span> | 
+                    <span id="btn-en" class="active">EN</span>
+                </div>
+            </header>
+
+<!-- TÍTULO -->
+<section>
+        <h1 class="titulo-seccion"
+        data-es="Examen Interciclo - Diseño y Construcción de una Mesa de Centro para su Fabricación mediante Corte Láser en MDF"
+        data-en="Interim Exam - Design and Construction of a Coffee Table for its Manufacturing by Laser Cutting in MDF">
+        Examen Interciclo - Design and Construction of a Coffee Table for its Manufacturing by Laser Cutting in MDF
+        </h1>
+<div class="linea"></div>
+        <p 
+        data-es="Desarrollo completo del proceso de diseño, modelado CAD, fabricación y ensamblaje de un mueble modular en MDF."
+        data-en="Complete development of the design, CAD modeling, manufacturing, and assembly process of a modular MDF furniture piece.">
+        Desarrollo completo del proceso de diseño, modelado CAD, fabricación y ensamblaje de un mueble modular en MDF.
+        </p>
+</section>
+
+<!-- DESCRIPCIÓN -->
+<section>
+
+<header class="major">
+<h2 class="titulo-seccion" data-es="Descripción" data-en="Description">Description</h2>
+</header>
+
+<style>
+
+.descripcion-container{
+display:flex;
+gap:20px;
+align-items:center; /* centra texto con imagen */
+flex-wrap:wrap;
+}
+
+.descripcion-texto{
+flex:1;
+min-width:250px;
+text-align:justify;
+font-size:15px;
+line-height:1.7;
+}
+
+.descripcion-img{
+width:320px;
+max-width:100%;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+object-fit:cover;
+}
+
+.lista{
+padding-left:20px;
+line-height:1.7;
+}
+
+</style>
+
+<div class="descripcion-container">
+
+<!-- TEXTO -->
+<div class="descripcion-texto">
+
+<ul class="lista">
+<li
+data-es="El presente proyecto corresponde al Examen Interciclo de carácter práctico, desarrollado mediante un procedimiento establecido por el docente. Inicialmente se planteó la idea conceptual para el diseño y fabricación de una mesa de centro en MDF. Para ello, se realizó un proceso completo que incluyó bocetos a mano alzada, diseño conceptual, modelado 2D y 3D, parametrización de dimensiones y definición de tolerancias de ensamblaje. Posteriormente, se llevó a cabo la fabricación y ensamblaje del prototipo considerando dimensiones máximas de 30 cm x 45 cm, tolerancias de 0.1 mm y el uso de placas MDF de 3 mm de espesor. Finalmente, el producto fue sometido a pruebas de ensamblaje y funcionamiento, aplicando el Resultado de Aprendizaje 2 (SO2): Diseño de ingeniería, orientado al desarrollo de soluciones funcionales considerando aspectos técnicos, sociales, económicos y de seguridad."
+data-en="This project corresponds to the practical Midterm Exam, developed following a procedure established by the instructor. Initially, a conceptual idea was proposed for the design and manufacturing of an MDF coffee table. The process included freehand sketching, conceptual design, 2D and 3D modeling, dimensional parameterization, and assembly tolerance definition. Subsequently, the prototype was manufactured and assembled considering maximum dimensions of 30 cm x 45 cm, tolerances of 0.1 mm, and the use of 3 mm MDF boards. Finally, the product was subjected to assembly and functionality tests while applying Student Outcome 2 (SO2): Engineering Design, focused on developing functional solutions considering technical, social, economic, and safety aspects.">
+
+El presente proyecto corresponde al Examen Interciclo de carácter práctico, desarrollado mediante un procedimiento establecido por el docente. Inicialmente se planteó la idea conceptual para el diseño y fabricación de una mesa de centro en MDF. Para ello, se realizó un proceso completo que incluyó bocetos a mano alzada, diseño conceptual, modelado 2D y 3D, parametrización de dimensiones y definición de tolerancias de ensamblaje. Posteriormente, se llevó a cabo la fabricación y ensamblaje del prototipo considerando dimensiones máximas de 30 cm x 45 cm, tolerancias de 0.1 mm y el uso de placas MDF de 3 mm de espesor. Finalmente, el producto fue sometido a pruebas de ensamblaje y funcionamiento, aplicando el Resultado de Aprendizaje 2 (SO2): Diseño de ingeniería, orientado al desarrollo de soluciones funcionales considerando aspectos técnicos, sociales, económicos y de seguridad.
+
+</li>
+</ul>
+
+</div>
+
+<!-- IMAGEN -->
+<div>
+<img class="descripcion-img"
+src="Imagenes/0. portada.jpeg"
+alt="Proyecto MDF">
+</div>
+
+</div>
+
+</section>
+
+<!-- OBJETIVOS -->
+<section>
+
+    <header class="major">
+        <h2 class="titulo-seccion" data-es="Objetivos" data-en="Objectives"> Objectives </h2>
+    </header>
+    <!-- OBJETIVO GENERAL -->
+    <p data-es="<strong>Objetivo General</strong>"
+       data-en="<strong>General Objective</strong>">
+        <strong>General Objective</strong>
+    </p>
+    <ul class="lista">
+        <li
+        data-es="Diseñar y construir un centro de mesa mediante el uso de herramientas de diseño 2D y 3D, aplicando procesos de ingeniería y fabricación digital, con el fin de obtener un producto funcional y estético que cumpla con las dimensiones, tolerancias y requerimientos establecidos."
+        data-en="Design and build a coffee table using 2D and 3D design tools, applying engineering and digital manufacturing processes in order to obtain a functional and aesthetic product that meets the established dimensions, tolerances, and requirements.">
+        Design and build a coffee table using 2D and 3D design tools, applying engineering and digital manufacturing processes in order to obtain a functional and aesthetic product that meets the established dimensions, tolerances, and requirements.
+        </li>
+    </ul>
+    <!-- OBJETIVOS ESPECÍFICOS -->
+    <p data-es="<strong>Objetivos Específicos</strong>"
+       data-en="<strong>Specific Objectives</strong>">
+
+        <strong>Specific Objectives</strong>
+
+    </p>
+    <ul class="lista">
+        <li
+        data-es="Elaborar bocetos y diseños conceptuales del centro de mesa considerando criterios estéticos, funcionales y de ensamblaje."
+        data-en="Develop sketches and conceptual designs of the coffee table considering aesthetic, functional, and assembly criteria.">
+        Develop sketches and conceptual designs of the coffee table considering aesthetic, functional, and assembly criteria.
+        </li>
+        <li
+        data-es="Desarrollar el modelado y parametrización en 2D y 3D del diseño seleccionado, tomando en cuenta las dimensiones máximas de 30 cm × 45 cm y la tolerancia de 0.1 mm para material de 3 mm de espesor."
+        data-en="Develop the 2D and 3D modeling and parameterization of the selected design, considering the maximum dimensions of 30 cm × 45 cm and the 0.1 mm tolerance for 3 mm thick material.">
+        Develop the 2D and 3D modeling and parameterization of the selected design, considering the maximum dimensions of 30 cm × 45 cm and the 0.1 mm tolerance for 3 mm thick material.
+        </li>
+        <li
+        data-es="Construir y ensamblar el centro de mesa mediante procesos de fabricación y pruebas funcionales, verificando el correcto ajuste de las uniones y la calidad final del producto."
+        data-en="Build and assemble the coffee table through manufacturing processes and functional tests, verifying the correct fitting of the joints and the final quality of the product.">
+        Build and assemble the coffee table through manufacturing processes and functional tests, verifying the correct fitting of the joints and the final quality of the product.
+        </li>
+    </ul>
+</section>
+
+<!-- FUNDAMENTOS -->
+<section>
+    <header class="major">
+        <h2 class="titulo-seccion" data-es="Fundamentos" data-en="Fundamentals">
+            Fundamentals
+        </h2>
+    </header>
+
+    <ul class="lista">
+
+        <li 
+        data-es="El análisis de datos aplicado al sector mobiliario permite identificar tendencias de ventas, comportamiento del inventario, preferencias de los consumidores y oportunidades de mercado, proporcionando una base objetiva para la selección de productos con mayor viabilidad comercial y productiva. Además, facilita la toma de decisiones estratégicas relacionadas con costos, optimización de recursos y planificación de la producción."
+        data-en="Data analysis applied to the furniture sector makes it possible to identify sales trends, inventory behavior, consumer preferences, and market opportunities, providing an objective basis for selecting products with greater commercial and production feasibility. In addition, it facilitates strategic decision-making related to costs, resource optimization, and production planning.">
+        Data analysis applied to the furniture sector makes it possible to identify sales trends, inventory behavior, consumer preferences, and market opportunities, providing an objective basis for selecting products with greater commercial and production feasibility. In addition, it facilitates strategic decision-making related to costs, resource optimization, and production planning.
+        </li>
+
+        <li 
+        data-es="El modelado CAD en Autodesk Fusion 360 permite desarrollar diseños paramétricos y detallados del mobiliario, facilitando la definición precisa de dimensiones, tolerancias, ensambles y validación previa a la fabricación. Asimismo, esta herramienta posibilita la simulación y modificación rápida de componentes, optimizando el proceso de diseño y reduciendo errores de manufactura."
+        data-en="CAD modeling in Autodesk Fusion 360 allows the development of parametric and detailed furniture designs, facilitating the precise definition of dimensions, tolerances, assemblies, and validation prior to manufacturing. Likewise, this tool enables rapid simulation and modification of components, optimizing the design process and reducing manufacturing errors.">
+        CAD modeling in Autodesk Fusion 360 allows the development of parametric and detailed furniture designs, facilitating the precise definition of dimensions, tolerances, assemblies, and validation prior to manufacturing. Likewise, this tool enables rapid simulation and modification of components, optimizing the design process and reducing manufacturing errors.
+        </li>
+
+        <li 
+        data-es="El MDF (Medium Density Fiberboard) es un material ampliamente utilizado en la fabricación de mobiliario debido a su estabilidad dimensional, facilidad de mecanizado, uniformidad estructural y adecuado acabado superficial. Su composición permite obtener cortes limpios y precisos mediante maquinaria CNC o corte láser, además de ofrecer buena resistencia mecánica y versatilidad para procesos de fabricación."
+        data-en="MDF (Medium Density Fiberboard) is a material widely used in furniture manufacturing due to its dimensional stability, ease of machining, structural uniformity, and suitable surface finish. Its composition allows clean and precise cuts through CNC machinery or laser cutting, while also providing good mechanical resistance and versatility for manufacturing processes.">
+        MDF (Medium Density Fiberboard) is a material widely used in furniture manufacturing due to its dimensional stability, ease of machining, structural uniformity, and suitable surface finish. Its composition allows clean and precise cuts through CNC machinery or laser cutting, while also providing good mechanical resistance and versatility for manufacturing processes.
+        </li>
+
+        <li 
+        data-es="El diseño modular tipo IKEA se fundamenta en principios de manufactura eficiente, optimización de material, facilidad de transporte y ensamblaje mediante sistemas de unión desmontables. Este enfoque permite reducir costos logísticos, simplificar el almacenamiento y desarrollar productos funcionales, compactos y adaptables a diferentes espacios."
+        data-en="IKEA-style modular design is based on principles of efficient manufacturing, material optimization, ease of transport, and assembly through detachable joint systems. This approach makes it possible to reduce logistics costs, simplify storage, and develop functional, compact, and adaptable products for different spaces.">
+        IKEA-style modular design is based on principles of efficient manufacturing, material optimization, ease of transport, and assembly through detachable joint systems. This approach makes it possible to reduce logistics costs, simplify storage, and develop functional, compact, and adaptable products for different spaces.
+        </li>
+
+    </ul>
+</section>
+
+<!-- MATERIALES Y EQUIPOS -->
+<section>
+    <header class="major">
+        <h2 data-es="Materiales y Equipos" data-en="Materials and Equipment">
+            Materials and Equipment
+        </h2>
+    </header>
+
+    <p 
+    data-es="Para el desarrollo del proyecto de diseño y construcción del centro de mesa en MDF se utilizaron herramientas digitales, materiales y equipos de fabricación que permitieron realizar el diseño, modelado, parametrización y construcción del producto final."
+    data-en="Digital tools, materials, and manufacturing equipment were used during the design and construction of the MDF center table project, allowing the design, modeling, parameterization, and fabrication of the final product.">
+    Digital tools, materials, and manufacturing equipment were used during the design and construction of the MDF center table project, allowing the design, modeling, parameterization, and fabrication of the final product.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="imagenes/0.1 Computador.jpeg" alt="Computador">
+            <h3 data-es="Computador" data-en="Computer">Computer</h3>
+            <p 
+            data-es="Equipo utilizado para el desarrollo del diseño, modelado CAD y preparación de archivos para fabricación digital."
+            data-en="Equipment used for design development, CAD modeling, and preparation of files for digital manufacturing.">
+            Equipment used for design development, CAD modeling, and preparation of files for digital manufacturing.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="imagenes/0.2 Fusion 360.jpeg" alt="Fusion 360">
+            <h3 data-es="Autodesk Fusion 360" data-en="Autodesk Fusion 360">Autodesk Fusion 360</h3>
+            <p 
+            data-es="Software CAD utilizado para el modelado tridimensional y diseño paramétrico del centro de mesa."
+            data-en="CAD software used for 3D modeling and parametric design of the center table.">
+            CAD software used for 3D modeling and parametric design of the center table.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="imagenes/0.3 RdWORKS.jpeg" alt="RDWorks">
+            <h3 data-es="RDWorks V8" data-en="RDWorks V8">RDWorks V8</h3>
+            <p 
+            data-es="Software empleado para la preparación de trayectorias y configuración del proceso de corte láser."
+            data-en="Software used for toolpath preparation and laser cutting process configuration.">
+            Software used for toolpath preparation and laser cutting process configuration.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="imagenes/0.6 Autocad.jpeg" alt="AutoCAD">
+            <h3 data-es="Autodesk AutoCAD" data-en="Autodesk AutoCAD">Autodesk AutoCAD</h3>
+            <p 
+            data-es="Software utilizado para la elaboración de planos técnicos y diseño bidimensional del proyecto."
+            data-en="Software used for technical drawings and two-dimensional project design.">
+            Software used for technical drawings and two-dimensional project design.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="imagenes/0.4 tablero mdf.jpeg" alt="Tablero MDF">
+            <h3 data-es="Tablero MDF" data-en="MDF Board">MDF Board</h3>
+            <p 
+            data-es="Material principal utilizado para la fabricación estructural del centro de mesa."
+            data-en="Main material used for the structural fabrication of the center table.">
+            Main material used for the structural fabrication of the center table.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="imagenes/0.5 cortadora cnc.jpeg" alt="Cortadora Láser">
+            <h3 data-es="Cortadora Láser CNC" data-en="CNC Laser Cutting Machine">
+                CNC Laser Cutting Machine
+            </h3>
+            <p 
+            data-es="Equipo utilizado para el corte láser y mecanizado preciso de las piezas en MDF."
+            data-en="Equipment used for laser cutting and precise machining of MDF parts.">
+            Equipment used for laser cutting and precise machining of MDF parts.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- VIDEO RESUMEN DEL PROCESO -->
+<section>
+
+    <header class="major">
+        <h2 data-es="Video Resumen del Proceso"
+            data-en="Process Summary Video">
+
+            Process Summary Video
+
+        </h2>
+    </header>
+
+    <div style="
+        display: flex;
+        justify-content: center;
+    ">
+
+        <div style="
+            width: 320px;
+            max-width: 100%;
+        ">
+
+            <p class="subtexto"
+               style="text-align: center;"
+               data-es="<strong>Video Final:</strong> Demostración del Proyecto"
+               data-en="<strong>Final Video:</strong> Project Demonstration">
+
+               <strong>Final Video:</strong> Project Demonstration
+
+            </p>
+
+            <video controls preload="metadata"
+                   style="
+                   width: 100%;
+                   aspect-ratio: 9 / 16;
+                   object-fit: cover;
+                   border-radius: 20px;
+                   display: block;
+                   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                   ">
+
+                <source src="imagenes/13. video Final.mp4" type="video/mp4">
+
+                Tu navegador no soporta video HTML5.
+
+            </video>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROCESO -->
+<section>
+    <header class="major">
+        <h2 data-es="Proceso de Desarrollo" data-en="Process of Development">
+            Process of Development
+        </h2>
+    </header>
+
+    <!-- TARJETA 1 -->
+<div class="paso">
+
+    <!-- IMAGEN -->
+    <div>
+
+        <p class="subtexto"
+           data-es="<strong>Figura 1:</strong> Boceto Conceptual de la Mesa"
+           data-en="<strong>Figure 1:</strong> Conceptual Table Sketch">
+
+           <strong>Figure 1:</strong> Conceptual Table Sketch
+
+        </p>
+        <img src="imagenes/1. boceto.jpeg">
+
+    </div>
+
+    <!-- TEXTO -->
+    <div>
+
+        <h3 data-es="1. Bocetaje Conceptual"
+            data-en="1. Conceptual Sketching">
+
+            1. Conceptual Sketching
+
+        </h3>
+
+        <ul class="lista"
+
+            data-es="
+            <li>En esta etapa se realizó un dibujo inicial de la mesa para definir la silueta general del diseño.</li>
+            <li>Se aproximaron las proporciones principales de la estructura y superficie de la mesa.</li>
+            <li>Se ubicaron correctamente los soportes y elementos estructurales del mobiliario.</li>
+            <li>Se emplearon líneas libres con el objetivo de lograr la apariencia estética deseada del proyecto.</li>"
+
+            data-en="
+            <li>At this stage, an initial sketch of the table was created to define the overall silhouette of the design.</li>
+            <li>The main proportions of the structure and tabletop were approximated.</li>
+            <li>The supports and structural elements of the furniture were properly positioned.</li>
+            <li>Freehand lines were used in order to achieve the desired aesthetic appearance of the project.</li>">
+
+            <li>At this stage, an initial sketch of the table was created to define the overall silhouette of the design.</li>
+
+            <li>The main proportions of the structure and tabletop were approximated.</li>
+
+            <li>The supports and structural elements of the furniture were properly positioned.</li>
+
+            <li>Freehand lines were used in order to achieve the desired aesthetic appearance of the project.</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- TARJETA 2 -->
+<div class="paso reverse">
+
+    <!-- IMAGEN -->
+    <div>
+
+        <p class="subtexto"
+           data-es="<strong>Figura 2:</strong> Boceto con Medidas de la Mesa"
+           data-en="<strong>Figure 2:</strong> Table Sketch with Dimensions">
+
+           <strong>Figure 2:</strong> Table Sketch with Dimensions
+
+        </p>
+
+        <img src="imagenes/2. boceto con medidas.jpeg"
+             alt="Boceto con Medidas de la Mesa">
+
+    </div>
+
+    <!-- TEXTO -->
+    <div>
+
+        <h3 data-es="2. Boceto con Medidas"
+            data-en="2. Sketch with Dimensions">
+
+            2. Sketch with Dimensions
+
+        </h3>
+
+        <ul class="lista"
+
+            data-es="
+            <li>Después del boceto conceptual se añadieron dimensiones específicas para transformar la idea en un diseño funcional.</li>
+            <li>Se definieron el largo y ancho de la mesa junto con la altura total del mobiliario.</li>
+            <li>Se establecieron el espesor del material, las medidas de los soportes y la distancia entre ellos.</li>
+            <li>Las dimensiones permitieron verificar la viabilidad de fabricación y ensamblaje de la mesa.</li>"
+
+            data-en="
+            <li>After the conceptual sketch, specific dimensions were added to transform the idea into a functional design.</li>
+            <li>The length, width, and total height of the table were defined.</li>
+            <li>The material thickness, support dimensions, and spacing between supports were established.</li>
+            <li>The dimensions made it possible to verify the feasibility of manufacturing and assembling the table.</li>">
+
+            <li>After the conceptual sketch, specific dimensions were added to transform the idea into a functional design.</li>
+
+            <li>The length, width, and total height of the table were defined.</li>
+
+            <li>The material thickness, support dimensions, and spacing between supports were established.</li>
+
+            <li>The dimensions made it possible to verify the feasibility of manufacturing and assembling the table.</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- TARJETA 3 -->
+<div class="paso">
+
+    <!-- IMAGEN -->
+    <div>
+
+        <p class="subtexto"
+           data-es="<strong>Figura 3:</strong> Boceto con Uniones y Tolerancias"
+           data-en="<strong>Figure 3:</strong> Sketch with Joints and Tolerances">
+
+           <strong>Figure 3:</strong> Sketch with Joints and Tolerances
+
+        </p>
+
+        <img src="imagenes/3. boceto con tolerancias.jpeg"
+             alt="Boceto con Uniones y Tolerancias">
+
+    </div>
+
+    <!-- TEXTO -->
+    <div>
+
+        <h3 data-es="3. Boceto con Uniones y Tolerancias"
+            data-en="3. Sketch with Joints and Tolerances">
+
+            3. Sketch with Joints and Tolerances
+
+        </h3>
+
+        <ul class="lista"
+
+            data-es="
+            <li>Después de definir las dimensiones generales, se desarrolló un boceto técnico incorporando las uniones y tolerancias del diseño.</li>
+            <li>Se determinaron los tipos de encajes y ranuras necesarios para unir las piezas de manera precisa y segura durante el ensamblaje.</li>
+            <li>Se añadieron tolerancias considerando el espesor real del material y el método de corte utilizado.</li>
+            <li>Estas variaciones permitieron asegurar un correcto ajuste de las piezas y evitar problemas durante el armado final de la mesa.</li>"
+
+            data-en="
+            <li>After defining the general dimensions, a technical sketch was developed incorporating the joints and tolerances of the design.</li>
+            <li>The types of fittings and slots required to join the parts accurately and securely during assembly were determined.</li>
+            <li>Tolerances were added considering the actual thickness of the material and the cutting method used.</li>
+            <li>These variations ensured proper fitting of the parts and prevented issues during the final assembly of the table.</li>">
+
+            <li>After defining the general dimensions, a technical sketch was developed incorporating the joints and tolerances of the design.</li>
+
+            <li>The types of fittings and slots required to join the parts accurately and securely during assembly were determined.</li>
+
+            <li>Tolerances were added considering the actual thickness of the material and the cutting method used.</li>
+
+            <li>These variations ensured proper fitting of the parts and prevented issues during the final assembly of the table.</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- TARJETA 4 -->
+<div class="paso reverse">
+
+    <div>
+        <p class="subtexto"
+           data-es="<strong>Figura 4:</strong> Diseño 2D en Fusion 360"
+           data-en="<strong>Figure 4:</strong> 2D Design in Fusion 360">
+           <strong>Figure 4:</strong> 2D Design in Fusion 360
+        </p>
+
+        <img src="imagenes/4. Diseño 2D.png"
+             alt="Diseño 2D en Fusion 360">
+    </div>
+
+    <div>
+        <h3 data-es="4. Diseño 2D" data-en="4. 2D Design"> 4. 2D Design
+        </h3>
+
+        <ul class="lista"
+
+            data-es="
+            <li>Con el boceto técnico se desarrolló el diseño digital en 2D utilizando Fusion 360.</li>
+            <li>Se trazaron de forma precisa los contornos de cada pieza, ranuras, perforaciones y líneas de corte.</li>
+            <li>El diseño permitió organizar correctamente cada componente del proyecto.</li>
+            <li>La geometría generada fue utilizada posteriormente para el modelado y fabricación de las piezas.</li>"
+
+            data-en="
+            <li>Using the technical sketch, the 2D digital design was developed in Fusion 360.</li>
+            <li>The contours of each part, slots, perforations, and cutting lines were accurately traced.</li>
+            <li>The design allowed the correct organization of each project component.</li>
+            <li>The generated geometry was later used for modeling and manufacturing the parts.</li>">
+
+            <li>Using the technical sketch, the 2D digital design was developed in Fusion 360.</li>
+            <li>The contours of each part, slots, perforations, and cutting lines were accurately traced.</li>
+            <li>The design allowed the correct organization of each project component.</li>
+            <li>The generated geometry was later used for modeling and manufacturing the parts.</li>
+
+        </ul>
+    </div>
+
+</div>
+
+<!-- TARJETA 5 -->
+<div class="paso">
+    <!-- RECURSOS -->
+    <div>
+        <p class="subtexto"
+           data-es="<strong>Figura y Video 5:</strong> Diseño 3D de la Mesa"
+           data-en="<strong>Figure and Video 5:</strong> 3D Table Design">
+           <strong>Figure and Video 5:</strong> 3D Table Design
+        </p>
+        <div class="doble-recurso">
+            <!-- IMAGEN -->
+            <div class="recurso-item">
+                <img src="imagenes/5. Diseño 3D.png"
+                     alt="Diseño 3D de la Mesa">
+                <p class="caption"
+                   data-es="Vista renderizada del diseño 3D."
+                   data-en="Rendered view of the 3D design.">
+                   Rendered view of the 3D design.
+                </p>
+            </div>
+            <!-- VIDEO -->
+            <div class="recurso-item">
+                <video controls muted loop playsinline class="video-proceso video-mute">
+                    <source src="imagenes/5.1 Video Ensamble.mp4"
+                            type="video/mp4">
+                    Tu navegador no soporta video HTML5.
+                </video>
+                <p class="caption"
+                   data-es="Visualización dinámica del modelo tridimensional."
+                   data-en="Dynamic visualization of the 3D model.">
+                   Dynamic visualization of the 3D model.
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- TEXTO -->
+    <div>
+        <h3 data-es="5. Diseño en 3D" data-en="5. 3D Design">5. 3D Design
+        </h3>
+        <ul class="lista"
+            data-es="
+            <li>Después del diseño en 2D, se realizó el modelado tridimensional de la mesa en Fusion 360.</li>
+            <li>Esta fase permitió visualizar el diseño final de manera más realista.</li>
+            <li>Se analizó la relación entre todas las piezas que conformaban la estructura.</li>
+            <li>El modelado 3D ayudó a verificar proporciones, estabilidad y posibles interferencias antes de la fabricación.</li>"
+            data-en="
+            <li>After the 2D design, the three-dimensional modeling of the table was carried out in Fusion 360.</li>
+            <li>This stage allowed a more realistic visualization of the final design.</li>
+            <li>The relationship between all structural components was analyzed.</li>
+            <li>The 3D model helped verify proportions, stability, and possible interferences before manufacturing.</li>">
+            <li>After the 2D design, the three-dimensional modeling of the table was carried out in Fusion 360.</li>
+            <li>This stage allowed a more realistic visualization of the final design.</li>
+            <li>The relationship between all structural components was analyzed.</li>
+            <li>The 3D model helped verify proportions, stability, and possible interferences before manufacturing.</li>
+
+        </ul>
+
+    </div>
+
+</div>
+<!-- TARJETA 6 -->
+<div class="paso reverse">
+
+    <!-- IMAGEN -->
+    <div>
+
+        <p class="subtexto"
+           data-es="<strong>Figura 6:</strong> Exportación a AutoCAD y RDWorks"
+           data-en="<strong>Figure 6:</strong> Export to AutoCAD and RDWorks">
+
+           <strong>Figure 6:</strong> Export to AutoCAD and RDWorks
+
+        </p>
+
+        <img src="imagenes/6. RdWord.jpeg"
+             alt="Exportación a AutoCAD y RDWorks">
+
+    </div>
+
+    <!-- TEXTO -->
+    <div>
+
+        <h3 data-es="6. Exportación a AutoCAD y RDWorks"
+            data-en="6. Export to AutoCAD and RDWorks">
+            6. Export to AutoCAD and RDWorks
+        </h3>
+        <ul class="lista"
+            data-es="
+            <li>Después de finalizar el diseño y ensamblaje en Fusion 360, los archivos fueron exportados a AutoCAD.</li>
+            <li>En AutoCAD se realizaron ajustes finales relacionados con el dibujo técnico y las líneas de corte.</li>
+            <li>Posteriormente, el archivo fue exportado a RDWorks para configurar el proceso de corte láser.</li>
+            <li>La preparación digital permitió garantizar precisión y compatibilidad durante la fabricación.</li>"
+            data-en="
+            <li>After completing the design and assembly in Fusion 360, the files were exported to AutoCAD.</li>
+            <li>Final adjustments related to the technical drawing and cutting lines were made in AutoCAD.</li>
+            <li>Subsequently, the file was exported to RDWorks to configure the laser cutting process.</li>
+            <li>The digital preparation ensured precision and compatibility during manufacturing.</li>">
+            <li>After completing the design and assembly in Fusion 360, the files were exported to AutoCAD.</li>
+            <li>Final adjustments related to the technical drawing and cutting lines were made in AutoCAD.</li>
+            <li>Subsequently, the file was exported to RDWorks to configure the laser cutting process.</li>
+            <li>The digital preparation ensured precision and compatibility during manufacturing.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- TARJETA 7 -->
+<div class="paso">
+<div>
+<p class="subtexto"
+data-es="<strong>Video 3:</strong> Proceso de Corte Láser"
+data-en="<strong>Video 3:</strong> Laser Cutting Process">
+<strong>Video 3:</strong> Laser Cutting Process
+</p>
+
+<video controls muted loop playsinline controlsList="nodownload noplaybackrate" class="video-mute video-proceso">
+<source src="imagenes/7. corte.mp4" type="video/mp4">
+Tu navegador no soporta video HTML5.
+</video>
+</div>
+
+<div>
+<h3 data-es="7. Corte" data-en="7. Cutting Process">
+7. Cutting Process
+</h3>
+
+<ul class="lista"
+data-es="
+<li>Con la configuración lista en RDWorks, se procedió al corte láser de las piezas.</li>
+<li>Durante este proceso se siguieron las líneas definidas previamente en el diseño digital para obtener cortes precisos y limpios en el material.</li>
+<li>El corte láser permitió fabricar las piezas con alta precisión, especialmente en las curvas y detalles de la forma de hoja de la mesa.</li>
+<li>La fabricación validó la correcta configuración de parámetros y tolerancias establecidas en el diseño.</li>"
+data-en="
+<li>With the RDWorks configuration completed, laser cutting of the parts was carried out.</li>
+<li>During this process, the lines previously defined in the digital design were followed to obtain precise and clean cuts on the material.</li>
+<li>Laser cutting allowed the parts to be manufactured with high precision, especially in the curves and leaf-shaped details of the table.</li>
+<li>The manufacturing process validated the correct configuration of parameters and tolerances established in the design.</li>">
+
+<li>With the RDWorks configuration completed, laser cutting of the parts was carried out.</li>
+<li>During this process, the lines previously defined in the digital design were followed to obtain precise and clean cuts on the material.</li>
+<li>Laser cutting allowed the parts to be manufactured with high precision, especially in the curves and leaf-shaped details of the table.</li>
+<li>The manufacturing process validated the correct configuration of parameters and tolerances established in the design.</li>
+
+</ul>
+</div>
+</div>
+
+<!-- TARJETA 8 -->
+<div class="paso reverse">
+<div>
+<p class="subtexto"
+data-es="<strong>Video 4:</strong> Armado de la Mesa"
+data-en="<strong>Video 4:</strong> Table Assembly">
+<strong>Video 4:</strong> Table Assembly
+</p>
+
+<video controls muted loop playsinline controlsList="nodownload noplaybackrate" class="video-mute video-proceso">
+<source src="imagenes/8. Armado.mp4" type="video/mp4">
+Tu navegador no soporta video HTML5.
+</video>
+</div>
+
+<div>
+<h3 data-es="8. Armado" data-en="8. Assembly">
+8. Assembly
+</h3>
+
+<ul class="lista"
+data-es="
+<li>Finalmente, se realizó el armado de la mesa ensamblando todas las piezas cortadas.</li>
+<li>En esta etapa se unieron los componentes mediante los encajes diseñados previamente.</li>
+<li>Se verificó que cada unión se ajustara correctamente para garantizar estabilidad y resistencia estructural.</li>
+<li>Como resultado se obtuvo una mesa de centro funcional y estética con diseño de hoja, fabricada mediante un proceso completo de diseño digital y corte láser.</li>"
+data-en="
+<li>Finally, the table was assembled by joining all the cut pieces together.</li>
+<li>At this stage, the components were connected using the previously designed joints.</li>
+<li>Each connection was checked to ensure proper fitting, stability, and structural resistance.</li>
+<li>As a result, a functional and aesthetic leaf-shaped coffee table was obtained through a complete digital design and laser cutting process.</li>">
+
+<li>Finally, the table was assembled by joining all the cut pieces together.</li>
+<li>At this stage, the components were connected using the previously designed joints.</li>
+<li>Each connection was checked to ensure proper fitting, stability, and structural resistance.</li>
+<li>As a result, a functional and aesthetic leaf-shaped coffee table was obtained through a complete digital design and laser cutting process.</li>
+
+</ul>
+</div>
+</div>
+</section>
+
+<!-- RESULTADOS -->
+<section>
+
+<header class="major">
+<h2 data-es="Resultados" data-en="Results">
+Results
+</h2>
+</header>
+
+<div class="paso reverse">
+
+<!-- VIDEO -->
+<div>
+
+<p class="subtexto"
+data-es="<strong>Video Resultado Final:</strong> Producto Terminado"
+data-en="<strong>Final Result Video:</strong> Finished Product">
+
+<strong>Final Result Video:</strong> Finished Product
+
+</p>
+
+<video controls muted loop playsinline controlsList="nodownload noplaybackrate" class="video-mute"
+style="
+width:100%;
+max-width:320px;
+aspect-ratio:9/16;
+object-fit:cover;
+border-radius:20px;
+display:block;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+">
+
+<source src="imagenes/9. Producto Final.mp4" type="video/mp4">
+
+Tu navegador no soporta video HTML5.
+
+</video>
+
+</div>
+
+<!-- TEXTO -->
+<div>
+
+<h3 data-es="Resultado Final del Proyecto"
+data-en="Final Project Result">
+
+Final Project Result
+
+</h3>
+
+<ul class="lista"
+
+data-es="
+<li>Después de seguir todos los procedimientos establecidos, se logró fabricar exitosamente una mesa de centro funcional con diseño inspirado en una hoja.</li>
+<li>El proyecto permitió aplicar correctamente las etapas de bocetaje, diseño digital, modelado 2D y 3D, exportación de archivos y fabricación mediante corte láser.</li>
+<li>Las piezas obtenidas presentaron un ajuste adecuado gracias a la correcta aplicación de tolerancias y parámetros de diseño.</li>
+<li>El ensamblaje final demostró estabilidad estructural, precisión en las uniones y una adecuada calidad estética del producto.</li>
+<li>La fabricación digital facilitó obtener cortes precisos y optimizar el aprovechamiento del material MDF durante el proceso.</li>
+<li>El resultado final cumplió con las especificaciones técnicas establecidas por el docente, integrando funcionalidad, diseño y manufactura digital en un solo proyecto.</li>"
+
+data-en="
+<li>After following all the established procedures, a functional leaf-shaped coffee table was successfully manufactured.</li>
+<li>The project allowed the correct application of sketching, digital design, 2D and 3D modeling, file exporting, and laser cutting manufacturing stages.</li>
+<li>The manufactured parts achieved proper fitting thanks to the correct application of tolerances and design parameters.</li>
+<li>The final assembly demonstrated structural stability, precision in the joints, and an appropriate aesthetic quality of the product.</li>
+<li>Digital manufacturing enabled precise cuts and optimized the use of MDF material during the process.</li>
+<li>The final result met the technical specifications established by the instructor, integrating functionality, design, and digital manufacturing into a single project.</li>">
+
+<li>After following all the established procedures, a functional leaf-shaped coffee table was successfully manufactured.</li>
+<li>The project allowed the correct application of sketching, digital design, 2D and 3D modeling, file exporting, and laser cutting manufacturing stages.</li>
+<li>The manufactured parts achieved proper fitting thanks to the correct application of tolerances and design parameters.</li>
+<li>The final assembly demonstrated structural stability, precision in the joints, and an appropriate aesthetic quality of the product.</li>
+<li>Digital manufacturing enabled precise cuts and optimized the use of MDF material during the process.</li>
+<li>The final result met the technical specifications established by the instructor, integrating functionality, design, and digital manufacturing into a single project.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONCLUSIONES -->
+<section>
+
+<header class="major">
+<h2 data-es="Conclusiones" data-en="Conclusions">
+Conclusions
+</h2>
+</header>
+
+<ul class="lista">
+
+<li
+data-es="El desarrollo de la mesa de centro con forma de hoja permitió aplicar un proceso completo de diseño y fabricación digital, desde la elaboración de bocetos iniciales hasta el ensamblaje final de las piezas."
+data-en="The development of the leaf-shaped coffee table made it possible to apply a complete digital design and manufacturing process, from the creation of initial sketches to the final assembly of the pieces.">
+The development of the leaf-shaped coffee table made it possible to apply a complete digital design and manufacturing process, from the creation of initial sketches to the final assembly of the pieces.
+</li>
+
+<li
+data-es="El uso de herramientas como Fusion 360, AutoCAD y RDWorks facilitó la creación de un diseño preciso, funcional y estéticamente atractivo, optimizando tanto el modelado como el proceso de corte y armado."
+data-en="The use of tools such as Fusion 360, AutoCAD, and RDWorks facilitated the creation of a precise, functional, and aesthetically attractive design, optimizing both the modeling and the cutting and assembly process.">
+The use of tools such as Fusion 360, AutoCAD, and RDWorks facilitated the creation of a precise, functional, and aesthetically attractive design, optimizing both the modeling and the cutting and assembly process.
+</li>
+
+<li
+data-es="El proyecto permitió comprender la importancia de la planificación técnica, las tolerancias y el ensamblaje digital para reducir errores durante la fabricación física."
+data-en="The project made it possible to understand the importance of technical planning, tolerances, and digital assembly in reducing errors during physical manufacturing.">
+The project made it possible to understand the importance of technical planning, tolerances, and digital assembly in reducing errors during physical manufacturing.
+</li>
+
+<li
+data-es="Este proyecto evidenció la aplicación del SO2: Diseño de ingeniería, desarrollando una solución funcional orientada a satisfacer una necesidad específica mediante un proceso de diseño estructurado."
+data-en="This project demonstrated the application of SO2: Engineering Design by developing a functional solution aimed at satisfying a specific need through a structured design process.">
+This project demonstrated the application of SO2: Engineering Design by developing a functional solution aimed at satisfying a specific need through a structured design process.
+</li>
+
+<li
+data-es="Durante el desarrollo se consideraron aspectos relacionados con la seguridad, estabilidad y correcto uso de la mesa, así como factores económicos y ambientales mediante el aprovechamiento eficiente del material y el uso de fabricación digital."
+data-en="During the development, aspects related to safety, stability, and proper use of the table were considered, as well as economic and environmental factors through efficient material usage and digital manufacturing.">
+During the development, aspects related to safety, stability, and proper use of the table were considered, as well as economic and environmental factors through efficient material usage and digital manufacturing.
+</li>
+
+<li
+data-es="El diseño inspirado en una forma natural aportó un componente estético y cultural, demostrando cómo el diseño de ingeniería puede integrar funcionalidad, creatividad y responsabilidad en la creación de productos útiles para el entorno cotidiano."
+data-en="The design inspired by a natural shape contributed an aesthetic and cultural component, demonstrating how engineering design can integrate functionality, creativity, and responsibility in the creation of useful products for everyday environments.">
+The design inspired by a natural shape contributed an aesthetic and cultural component, demonstrating how engineering design can integrate functionality, creativity, and responsibility in the creation of useful products for everyday environments.
+</li>
+
+</ul>
+
+<div style="margin-top:2rem;text-align:center;">
+
+<p class="subtexto"
+data-es="<strong>Figura Final:</strong> Resultado del Proyecto"
+data-en="<strong>Final Figure:</strong> Project Result">
+
+<strong>Final Figure:</strong> Project Result
+
+</p>
+
+<img src="imagenes/10. Imagen Grupal.jpeg"
+alt="Resultado Final del Proyecto"
+style="
+width:100%;
+max-width:700px;
+border-radius:20px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+">
+
+</div>
+
+</section>
+
+<!-- RECOMENDACIONES -->
+<section>
+
+<header class="major">
+<h2 data-es="Recomendaciones" data-en="Recommendations">
+Recommendations
+</h2>
+</header>
+
+<ul class="lista">
+
+<li
+data-es="Se recomienda verificar las dimensiones y tolerancias del diseño antes del proceso de corte, con el fin de evitar errores de ensamblaje y desperdicio de material."
+data-en="It is recommended to verify the dimensions and tolerances of the design before the cutting process in order to avoid assembly errors and material waste.">
+It is recommended to verify the dimensions and tolerances of the design before the cutting process in order to avoid assembly errors and material waste.
+</li>
+
+<li
+data-es="Es importante medir el espesor real del MDF antes de realizar el diseño definitivo, ya que pequeñas variaciones pueden afectar el ajuste de las uniones."
+data-en="It is important to measure the actual MDF thickness before creating the final design, since small variations may affect the fitting of the joints.">
+It is important to measure the actual MDF thickness before creating the final design, since small variations may affect the fitting of the joints.
+</li>
+
+<li
+data-es="Se aconseja realizar pruebas de corte en piezas pequeñas antes de fabricar el modelo completo para validar parámetros de velocidad, potencia y precisión del corte láser."
+data-en="It is advisable to perform cutting tests on small pieces before manufacturing the complete model in order to validate laser cutting speed, power, and precision parameters.">
+It is advisable to perform cutting tests on small pieces before manufacturing the complete model in order to validate laser cutting speed, power, and precision parameters.
+</li>
+
+<li
+data-es="Para futuros proyectos se recomienda optimizar el diseño estructural con el objetivo de reducir el consumo de material y mejorar la resistencia del producto."
+data-en="For future projects, it is recommended to optimize the structural design in order to reduce material consumption and improve product resistance.">
+For future projects, it is recommended to optimize the structural design in order to reduce material consumption and improve product resistance.
+</li>
+
+<li
+data-es="Se recomienda mantener organizada la secuencia de ensamblaje de las piezas para facilitar el armado y evitar daños en las uniones durante el montaje."
+data-en="It is recommended to keep the assembly sequence organized in order to facilitate assembly and avoid damage to the joints during installation.">
+It is recommended to keep the assembly sequence organized in order to facilitate assembly and avoid damage to the joints during installation.
+</li>
+
+</ul>
+
+</section>
+
+<!-- DESCARGABLES -->
+<section>
+    <header class="major">
+        <h2 data-es="Descargables" data-en="Downloads">Downloads</h2>
+    </header>
+
+    <div class="descargas">
+
+        <p 
+        data-es="Puedes descargar el informe final, los diseños en Fusion 360, archivos STL y planos utilizados en el proyecto de la mesa de centro:"
+        data-en="You can download the final report, Fusion 360 designs, STL files and plans used in the coffee table project:">
+        You can download the final report, Fusion 360 designs, STL files and plans used in the coffee table project:
+        </p>
+
+        <!-- DOCUMENTACIÓN -->
+        <h3 style="margin-top: 40px; margin-bottom: 10px;"
+        data-es="Documentación"
+        data-en="Documentation">
+        Documentation
+        </h3>
+
+        <a href="archivos/EXAMEN/INFORME FINAL MESA DE CENTRO.pdf" 
+           download 
+           class="btn-descarga"
+           data-es="Informe Final Completo (PDF) 📄" 
+           data-en="Final Report (PDF) 📄">
+           Final Report (PDF) 📄
+        </a>
+
+        <!-- MODELOS 3D -->
+        <h3 style="margin-top: 40px; margin-bottom: 10px;"
+        data-es="Modelos 3D y Ensamble"
+        data-en="3D Models and Assembly">
+        3D Models and Assembly
+        </h3>
+
+        <a href="archivos/EXAMEN/Ensamble Final Examen Interciclo.stl" 
+           download 
+           class="btn-descarga"
+           data-es="Ensamble Final (STL) 🧩" 
+           data-en="Final Assembly (STL) 🧩">
+           Final Assembly (STL) 🧩
+        </a>
+
+        <a href="archivos/Ensamble Final Examen Interciclo.f3z" 
+           download 
+           class="btn-descarga"
+           data-es="Ensamble Completo Fusion 360 (.f3z) ⚙️" 
+           data-en="Complete Fusion 360 Assembly (.f3z) ⚙️">
+           Complete Fusion 360 Assembly (.f3z) ⚙️
+        </a>
+
+        <!-- COMPONENTES FUSION 360 -->
+        <h3 style="margin-top: 40px; margin-bottom: 10px;"
+        data-es="Componentes Fusion 360"
+        data-en="Fusion 360 Components">
+        Fusion 360 Components
+        </h3>
+
+        <a href="archivos/Plano 2D EXAMEN INTERCICLO.f3d" 
+           download 
+           class="btn-descarga"
+           data-es="Plano 2D General (.f3d) 📐" 
+           data-en="General 2D Plan (.f3d) 📐">
+           General 2D Plan (.f3d) 📐
+        </a>
+
+        <a href="archivos/Base centro de mesa Parametrizado.f3d" 
+           download 
+           class="btn-descarga"
+           data-es="1. Base Superior del Centro de Mesa Parametrizado (.f3d) ⚙️" 
+           data-en="1. Upper Base of the Parameterized Table Center (.f3d) ⚙️">
+           1. Upper Base of the Parameterized Table Center (.f3d) ⚙️
+        </a>
+
+        <a href="archivos/Base1 centro de mesa Parametrizado.f3d" 
+           download     
+           class="btn-descarga"
+           data-es="2. Base Inferior del Centro de Mesa Parametrizado (.f3d) ⚙️" 
+           data-en="2. Lower Base of the Parameterized Table Center (.f3d) ⚙️">
+           2. Lower Base of the Parameterized Table Center (.f3d) ⚙️
+        </a>
+
+        <a href="archivos/Pieza 1 Mesa de centro Parametrizada.f3d" 
+           download 
+           class="btn-descarga"
+           data-es="3. Soporte para Octagonal del Mesa de Centro (.f3d) ⚙️" 
+           data-en="3. Octagonal Support for Coffee Table (.f3d) ⚙️">
+           3. Octagonal Support for Coffee Table (.f3d) ⚙️
+        </a>
+
+        <a href="archivos/Soporte centro de mesa.f3d" 
+           download 
+           class="btn-descarga"
+           data-es="4. Soporte Centro de Mesa (.f3d) ⚙️" 
+           data-en="4. Center Table Support (.f3d) ⚙️">
+           4. Center Table Support (.f3d) ⚙️
+        </a>
+
+        <!-- AUTOCAD -->
+        <h3 style="margin-top: 40px; margin-bottom: 10px;"
+        data-es="Planos AutoCAD"
+        data-en="AutoCAD Plans">
+        AutoCAD Plans
+        </h3>
+
+        <a href="archivos/Examen Interciclo.dwg" 
+           download 
+           class="btn-descarga"
+           data-es="Plano de Uniones AutoCAD (.dwg) 📏" 
+           data-en="AutoCAD Joint Plan (.dwg) 📏">
+           AutoCAD Joint Plan (.dwg) 📏
+        </a>
+        <a href="archivos/Examen Interciclo .dxf" 
+           download 
+           class="btn-descarga"
+           data-es="Plano de Uniones AutoCAD en formato .dxf (.dxf) 📏" 
+           data-en="AutoCAD Joint Plan in .dxf format (.dxf) 📏">
+           AutoCAD Joint Plan in .dxf format (.dxf) 📏
+        </a>
+
+    </div>
+</section>
+
+<!-- ================================================= -->
+<!-- RÚBRICA INTERACTIVA -->
+<!-- ================================================= -->
+
+<section>
+
+<header class="major">
+<h2>Rúbrica de Evaluación</h2>
+</header>
+
+<style>
+
+.rubrica-box{
+margin-top:20px;
+}
+
+/* TABLA */
+
+.tabla-rubrica{
+width:100%;
+border-collapse:collapse;
+background:#fff;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tabla-rubrica th{
+background:#f56a6a;
+color:white;
+padding:15px;
+text-align:center;
+font-size:15px;
+}
+
+.tabla-rubrica td{
+border:1px solid #ddd;
+padding:14px;
+vertical-align:top;
+font-size:14px;
+}
+
+.tabla-rubrica td:nth-child(2){
+width:35%;
+}
+
+/* SELECT */
+
+.selector-nota{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:14px;
+background:white;
+cursor:pointer;
+}
+
+/* RESULTADO */
+
+.resultado-final{
+margin-top:25px;
+padding:20px;
+background:white;
+border-radius:14px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.resultado-final h3{
+color:#f56a6a;
+margin-bottom:15px;
+}
+
+.resultado{
+margin-top:15px;
+font-size:22px;
+font-weight:bold;
+}
+
+.aprobado{
+color:green;
+}
+
+.reprobado{
+color:red;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.tabla-rubrica{
+font-size:12px;
+}
+
+.selector-nota{
+font-size:12px;
+}
+
+}
+
+</style>
+
+<div class="rubrica-box">
+
+<table class="tabla-rubrica">
+
+<tr>
+<th>Código</th>
+<th>Indicador</th>
+<th>Puntaje Máx.</th>
+<th>Evaluación</th>
+<th>Total</th>
+</tr>
+
+<!-- FILA 1 -->
+
+<tr>
+
+<td>PI 2.1</td>
+
+<td>
+Identifica los requerimientos y necesidades del proyecto mediante un bosquejo conceptual.
+</td>
+
+<td>4 pts</td>
+
+<td>
+
+<select id="fila1"
+class="selector-nota"
+onchange="calcularTotal()">
+
+<option value="">-- Seleccionar --</option>
+
+<option value="4">
+ALTO (4 pts)
+</option>
+
+<option value="2">
+MEDIO (2 pts)
+</option>
+
+<option value="0">
+BAJO (0 pts)
+</option>
+
+</select>
+
+</td>
+
+<td id="total1">-</td>
+
+</tr>
+
+<!-- FILA 2 -->
+
+<tr>
+
+<td>PI 2.2</td>
+
+<td>
+Determina el alcance del proyecto mediante diseño CAD 2D y 3D.
+</td>
+
+<td>10 pts</td>
+
+<td>
+
+<select id="fila2"
+class="selector-nota"
+onchange="calcularTotal()">
+
+<option value="">-- Seleccionar --</option>
+
+<option value="10">
+ALTO (10 pts)
+</option>
+
+<option value="5">
+MEDIO (5 pts)
+</option>
+
+<option value="0">
+BAJO (0 pts)
+</option>
+
+</select>
+
+</td>
+
+<td id="total2">-</td>
+
+</tr>
+
+<!-- FILA 3 -->
+
+<tr>
+
+<td>PI 2.3</td>
+
+<td>
+Evalúa y desarrolla soluciones usando RDWorks y Slicer.
+</td>
+
+<td>7 pts</td>
+
+<td>
+
+<select id="fila3"
+class="selector-nota"
+onchange="calcularTotal()">
+
+<option value="">-- Seleccionar --</option>
+
+<option value="7">
+ALTO (7 pts)
+</option>
+
+<option value="3.5">
+MEDIO (3.5 pts)
+</option>
+
+<option value="0">
+BAJO (0 pts)
+</option>
+
+</select>
+
+</td>
+
+<td id="total3">-</td>
+
+</tr>
+
+<!-- FILA 4 -->
+
+<tr>
+
+<td>PI 2.4</td>
+
+<td>
+Desarrolla correctamente la fabricación y ensamblado.
+</td>
+
+<td>4 pts</td>
+
+<td>
+
+<select id="fila4"
+class="selector-nota"
+onchange="calcularTotal()">
+
+<option value="">-- Seleccionar --</option>
+
+<option value="4">
+ALTO (4 pts)
+</option>
+
+<option value="2">
+MEDIO (2 pts)
+</option>
+
+<option value="0">
+BAJO (0 pts)
+</option>
+
+</select>
+
+</td>
+
+<td id="total4">-</td>
+
+</tr>
+
+</table>
+
+<!-- RESULTADO -->
+
+<div class="resultado-final">
+
+<h3>Resultado Final</h3>
+
+<p>
+Puntaje:
+<strong>
+<span id="notaFinal">0</span> / 25 pts
+</strong>
+</p>
+
+<p>
+Porcentaje:
+<strong>
+<span id="porcentaje">0</span>%
+</strong>
+</p>
+
+<div id="estado" class="resultado">
+Sin evaluar
+</div>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script>
+
+function calcularTotal(){
+
+let total = 0;
+
+for(let i=1; i<=4; i++){
+
+let valor =
+document.getElementById("fila"+i).value;
+
+if(valor !== ""){
+
+valor = parseFloat(valor);
+
+document.getElementById("total"+i).innerText =
+valor;
+
+total += valor;
+
+}else{
+
+document.getElementById("total"+i).innerText = "-";
+
+}
+
+}
+
+/* PORCENTAJE */
+
+let porcentaje = (total / 25) * 100;
+
+/* MOSTRAR */
+
+document.getElementById("notaFinal").innerText =
+total.toFixed(1);
+
+document.getElementById("porcentaje").innerText =
+porcentaje.toFixed(1);
+
+}
+
+</script>
+
+</section>
+
+        </div>
+    </div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+<div class="inner">
+
+<!-- INFORMACIÓN DEL EQUIPO -->
+<section>
+<header class="major">
+<h2 
+data-es="Grupo 7 - Integrantes y Responsables" 
+data-en="Group 7 - Team Members and Responsibilities">
+Group 7 - Team Members and Responsibilities
+</h2>
+</header>
+
+<h3 
+data-es="Encargados del Diseño los estudiantes:" 
+data-en="Design Team - Students in Charge:">
+Design Team - Students in Charge:   
+</h3>
+
+<p>
+Yomary Labanda<br>
+Sheyla Tamay
+</p>
+
+<h3 
+data-es="Encargados de la Construcción los estudiantes:" 
+data-en="Construction Team - Students in Charge:">
+Construction Team - Students in Charge:   
+</h3>
+
+<p>
+Paul Dumaguala<br>
+Fernando Duchitanga
+</p>
+
+</section>
+
+<footer id="footer">
+<p 
+data-es="&copy; UCUENCA Marzo - Julio 2026"
+data-en="&copy; UCUENCA March - July 2026">
+&copy; UCUENCA Marzo - Julio 2026
+</p>
+</footer>
+</div>
+</div>
+
+</div>
+
+<!-- 🔥 SCRIPT IDIOMA -->
+<script>
+const btnEs = document.getElementById("btn-es");
+const btnEn = document.getElementById("btn-en");
+
+function cambiarIdioma(lang) {
+    document.querySelectorAll("[data-es]").forEach(el => {
+        el.innerHTML = el.getAttribute("data-" + lang);
+    });
+
+    btnEs.classList.toggle("active", lang === "es");
+    btnEn.classList.toggle("active", lang === "en");
+
+    localStorage.setItem("idioma", lang);
+}
+
+btnEs.onclick = () => cambiarIdioma("es");
+btnEn.onclick = () => cambiarIdioma("en");
+
+cambiarIdioma(localStorage.getItem("idioma") || "en");
+document.querySelectorAll("video").forEach(video => {
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+});
+
+</script>
+
+<!-- SCRIPTS ORIGINALES -->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
